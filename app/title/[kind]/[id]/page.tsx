@@ -17,6 +17,7 @@ import { shareMeta, clip } from "@/lib/seo";
 import { airsLabel, releaseInfo, type ReleaseInfo } from "@/lib/release";
 import { compact, malStats } from "@/lib/mal";
 import { Suspense } from "react";
+import WatchCounts from "@/components/WatchCounts";
 
 export const dynamic = "force-dynamic";
 
@@ -170,6 +171,12 @@ async function TmdbView({
         </aside>
       </div>
 
+      {signedIn && (
+        <div className="mt-8 px-4 md:px-6">
+          <WatchCounts kind={kind} mediaId={String(id)} />
+        </div>
+      )}
+
       {kind === "tv" && r.seasons && (
         <TvEpisodes
           id={id}
@@ -294,6 +301,12 @@ async function AnimeView({ id, entry, signedIn, returnTo, epsFrom, social }: { i
           {m.studios.nodes.length > 0 && <p className="mt-3 text-sm text-muted">Studio: {m.studios.nodes.map((s) => s.name).join(", ")}</p>}
         </aside>
       </div>
+
+      {signedIn && (
+        <div className="mt-8 px-4 md:px-6">
+          <WatchCounts kind="anime" mediaId={String(id)} />
+        </div>
+      )}
 
       <AnimeEpisodes
         id={id}

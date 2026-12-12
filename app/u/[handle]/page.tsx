@@ -10,6 +10,7 @@ import { InstallButton } from "@/components/InstallButton";
 import { itemHref } from "@/lib/types";
 import { shareMeta } from "@/lib/seo";
 import { ShareButton } from "@/components/ShareButton";
+import AutoTrackToken from "@/components/AutoTrackToken";
 
 export const dynamic = "force-dynamic";
 
@@ -111,6 +112,7 @@ export default async function ProfilePage({ params }: Params) {
             Import from MyAnimeList · Export
           </Link>
           <InstallButton />
+          <AutoTrackToken />
           <a href="/auth/logout" className="block h-12 rounded-xl border border-line text-center font-semibold leading-[3rem] text-muted hover:text-white">
             Sign out
           </a>
