@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b10;
+  --color-panel: #14141c;
+  --color-panel-2: #1c1c27;
+  --color-line: #2a2a38;
+  --color-muted: #9a9aae;
+  --color-accent: #ff6a3d;
+  --color-accent-2: #ffb03b;
+  --color-movie: #ff6a3d;
+  --color-tv: #4cc9f0;
+  --color-anime: #c77dff;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-display: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: #ececf3;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Room for the mobile bottom bar + Android gesture area */
+.pb-safe {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .pb-safe {
+    padding-bottom: 3rem;
+  }
+}
+.bottom-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.top-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── Loading skeletons ── */
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #15151d 25%, #22222e 50%, #15151d 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; background: #1a1a24; }
+}
+
+/* Instant tap feedback on every button and link */
+button, a { -webkit-tap-highlight-color: transparent; transition: transform 80ms ease, opacity 120ms ease; }
+button:not(:disabled):active, a:active { transform: scale(0.97); }
+
+/* Top navigation progress bar */
+@keyframes navprogress {
+  0% { transform: scaleX(0.05); }
+  60% { transform: scaleX(0.7); }
+  100% { transform: scaleX(0.9); }
+}
