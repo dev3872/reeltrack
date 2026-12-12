@@ -50,6 +50,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main className="pb-safe mx-auto max-w-7xl">{children}</main>
         <footer className="mx-auto hidden max-w-7xl px-6 pb-8 text-xs text-muted md:block">
           <Attribution />
+          <p className="mt-2">
+            <a className="underline" href="/privacy">
+              Privacy policy
+            </a>
+          </p>
         </footer>
         <SWRegister />
       </body>
