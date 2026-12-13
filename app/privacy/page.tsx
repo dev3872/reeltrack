@@ -9,7 +9,7 @@ export default function Privacy() {
   return (
     <article className="mx-4 mt-8 mb-16 max-w-3xl md:mx-6">
       <h1 className="text-2xl font-bold">Privacy policy</h1>
-      <p className={p}>ReelTrack and the ReelTrack Auto-track browser extension. Last updated 12 December 2026.</p>
+      <p className={p}>ReelTrack and the ReelTrack Auto-track browser extension. Last updated 13 December 2026.</p>
 
       <h2 className={h2}>What this covers</h2>
       <p className={p}>
@@ -69,7 +69,7 @@ export default function Privacy() {
       <h2 className={h2}>Who else sees it</h2>
       <p className={p}>
         To find the right show or movie, ReelTrack looks the title up on TMDB and AniList. Those lookups send only the
-        title text, never your account, your token or your viewing history. ReelTrack runs on Vercel (hosting), MongoDB
+        title text, never your account, your token or your viewing history. ReelTrack runs on Render (hosting), MongoDB
         Atlas (database) and Auth0 (sign-in), which process data only to run the service. Your data is not sold, not
         used for advertising, not used to decide creditworthiness, and not shared with anyone else.
       </p>
