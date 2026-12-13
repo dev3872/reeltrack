@@ -88,7 +88,7 @@ export function ListView({ initial, aired = {} }: { initial: WatchEntry[]; aired
         <h1 className="text-2xl font-extrabold">My List</h1>
         <div className="flex items-center gap-3 text-sm">
           <span className="text-muted">{entries.length} titles</span>
-          <Link href="/import" className="font-semibold text-accent hover:underline">
+          <Link prefetch={false} href="/import" className="font-semibold text-accent hover:underline">
             Import / export
           </Link>
         </div>
@@ -145,7 +145,7 @@ export function ListView({ initial, aired = {} }: { initial: WatchEntry[]; aired
       {shown.length === 0 ? (
         <div className="mx-4 mt-10 text-center text-muted md:mx-6">
           <p>{needle ? `Nothing matching “${q.trim()}”.` : `Nothing in “${STATUS_LABEL[status]}” yet.`}</p>
-          <Link href="/discover" className="mt-3 inline-block text-accent underline">
+          <Link prefetch={false} href="/discover" className="mt-3 inline-block text-accent underline">
             Find something to watch
           </Link>
         </div>
@@ -153,13 +153,13 @@ export function ListView({ initial, aired = {} }: { initial: WatchEntry[]; aired
         <ul className="mt-5 grid grid-cols-1 gap-3 px-4 sm:grid-cols-2 md:px-6 lg:grid-cols-3">
           {shown.map((e) => (
             <li key={`${e.kind}-${e.mediaId}`} className="flex gap-3 rounded-xl border border-line bg-panel p-2.5">
-              <Link href={itemHref(e)} className="w-16 shrink-0 overflow-hidden rounded-lg bg-panel-2">
+              <Link prefetch={false} href={itemHref(e)} className="w-16 shrink-0 overflow-hidden rounded-lg bg-panel-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {e.poster && <img src={e.poster} alt="" loading="lazy" className="aspect-[2/3] w-full object-cover" />}
               </Link>
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-start gap-1.5">
-                  <Link href={itemHref(e)} className="line-clamp-2 min-w-0 flex-1 font-semibold leading-snug">
+                  <Link prefetch={false} href={itemHref(e)} className="line-clamp-2 min-w-0 flex-1 font-semibold leading-snug">
                     {e.title}
                   </Link>
                   {fresh(e) && <NewBadge label={fresh(e)!} />}

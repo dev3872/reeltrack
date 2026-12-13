@@ -41,13 +41,13 @@ export function UpNext({ entries, aired = {} }: { entries: WatchEntry[]; aired?:
         const fresh = done ? null : newEpisodesLabel(e, aired[`${e.kind}-${e.mediaId}`]);
         return (
           <div key={`${e.kind}-${e.mediaId}`} className="flex w-[272px] shrink-0 snap-start gap-3 rounded-2xl border border-line bg-panel p-2.5">
-            <Link href={itemHref(e)} className="w-14 shrink-0 overflow-hidden rounded-lg bg-panel-2" aria-label={e.title}>
+            <Link prefetch={false} href={itemHref(e)} className="w-14 shrink-0 overflow-hidden rounded-lg bg-panel-2" aria-label={e.title}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {e.poster && <img src={e.poster} alt="" loading="lazy" className="aspect-[2/3] w-full object-cover" />}
             </Link>
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex min-w-0 items-center gap-1.5">
-                <Link href={itemHref(e)} className="truncate text-sm font-semibold hover:underline">
+                <Link prefetch={false} href={itemHref(e)} className="truncate text-sm font-semibold hover:underline">
                   {e.title}
                 </Link>
                 {fresh && <NewBadge label={fresh} />}
@@ -66,7 +66,7 @@ export function UpNext({ entries, aired = {} }: { entries: WatchEntry[]; aired?:
                   {pct !== null && <div className="h-full bg-accent" style={{ width: `${pct}%` }} />}
                 </div>
                 {done ? (
-                  <Link href={`/log/${e.kind}/${e.mediaId}`} className="h-8 rounded-lg bg-panel-2 px-2.5 text-xs font-bold leading-8 text-white">
+                  <Link prefetch={false} href={`/log/${e.kind}/${e.mediaId}`} className="h-8 rounded-lg bg-panel-2 px-2.5 text-xs font-bold leading-8 text-white">
                     Rate it
                   </Link>
                 ) : (

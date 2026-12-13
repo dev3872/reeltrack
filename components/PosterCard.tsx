@@ -28,7 +28,7 @@ export function PosterCard({
 }) {
   const w = size === "md" ? "w-32 sm:w-36 md:w-40 shrink-0 snap-start" : "w-full";
   return (
-    <Link href={itemHref(item)} className={`${w} group block`}>
+    <Link prefetch={false} href={itemHref(item)} className={`${w} group block`}>
       <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line/50 transition group-hover:ring-accent/70">
         {item.poster ? (
           // eslint-disable-next-line @next/next/no-img-element

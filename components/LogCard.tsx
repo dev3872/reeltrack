@@ -27,17 +27,17 @@ export function LogCard({ log, signedIn, showTitle = true, showUser = true }: { 
     <article className="border-b border-line/60 px-4 py-4 md:px-0">
       {showUser && (
         <div className="flex items-center gap-2.5">
-          <Link href={`/u/${log.user.handle}`} aria-label={log.user.name}>
+          <Link prefetch={false} href={`/u/${log.user.handle}`} aria-label={log.user.name}>
             <Avatar user={log.user} size={36} />
           </Link>
           <p className="min-w-0 flex-1 text-sm leading-snug">
-            <Link href={`/u/${log.user.handle}`} className="font-semibold hover:underline">
+            <Link prefetch={false} href={`/u/${log.user.handle}`} className="font-semibold hover:underline">
               {log.user.name}
             </Link>{" "}
             <span className="text-muted">{verb(log)}</span>
             {!showTitle && log.rating ? <span className="ml-1.5 tracking-wide text-accent-2">{stars(log.rating)}</span> : null}
           </p>
-          <Link href={thread} className="shrink-0 text-xs text-muted hover:underline">
+          <Link prefetch={false} href={thread} className="shrink-0 text-xs text-muted hover:underline">
             {ago(log.createdAt)}
           </Link>
         </div>
@@ -45,14 +45,14 @@ export function LogCard({ log, signedIn, showTitle = true, showUser = true }: { 
 
       <div className={`flex gap-3 ${showUser ? "mt-3" : ""}`}>
         {showTitle && (
-          <Link href={itemHref({ kind: log.kind, id: log.mediaId })} className="w-16 shrink-0 overflow-hidden rounded-lg bg-panel-2" aria-label={log.title}>
+          <Link prefetch={false} href={itemHref({ kind: log.kind, id: log.mediaId })} className="w-16 shrink-0 overflow-hidden rounded-lg bg-panel-2" aria-label={log.title}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {log.poster && <img src={log.poster} alt="" loading="lazy" className="aspect-[2/3] w-full object-cover" />}
           </Link>
         )}
         <div className="min-w-0 flex-1">
           {showTitle && (
-            <Link href={itemHref({ kind: log.kind, id: log.mediaId })} className="font-semibold hover:underline">
+            <Link prefetch={false} href={itemHref({ kind: log.kind, id: log.mediaId })} className="font-semibold hover:underline">
               {log.title}
             </Link>
           )}
@@ -85,7 +85,7 @@ export function LogCard({ log, signedIn, showTitle = true, showUser = true }: { 
 
       <div className="-ml-2.5 mt-2 flex items-center gap-1">
         <LikeButton type="log" id={log.id} liked={log.likedByMe} count={log.likeCount} signedIn={signedIn} />
-        <Link href={thread} className="flex h-10 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-semibold text-muted hover:text-white" aria-label="Comments">
+        <Link prefetch={false} href={thread} className="flex h-10 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-semibold text-muted hover:text-white" aria-label="Comments">
           <IconComment />
           {log.commentCount > 0 ? log.commentCount : ""}
         </Link>

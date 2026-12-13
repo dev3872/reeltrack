@@ -91,7 +91,7 @@ export function CalendarView({ events, tracked, feedUrl }: { events: CalEvent[];
       ) : events.length === 0 ? (
         <div className="mt-10 text-center text-muted">
           <p>Nothing scheduled yet.</p>
-          <Link href="/discover?tab=movie" className="mt-3 inline-block text-accent underline">
+          <Link prefetch={false} href="/discover?tab=movie" className="mt-3 inline-block text-accent underline">
             Add upcoming movies or airing shows to your list
           </Link>
         </div>
@@ -105,7 +105,7 @@ export function CalendarView({ events, tracked, feedUrl }: { events: CalEvent[];
               <ul className="mt-2 space-y-2">
                 {list.map((e) => (
                   <li key={`${e.kind}-${e.mediaId}-${e.label}`}>
-                    <Link href={itemHref(e)} className="flex items-center gap-3 rounded-xl border border-line bg-panel p-2 hover:border-accent/60">
+                    <Link prefetch={false} href={itemHref(e)} className="flex items-center gap-3 rounded-xl border border-line bg-panel p-2 hover:border-accent/60">
                       <div className="w-11 shrink-0 overflow-hidden rounded-md bg-panel-2">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         {e.poster && <img src={e.poster} alt="" loading="lazy" className="aspect-[2/3] w-full object-cover" />}

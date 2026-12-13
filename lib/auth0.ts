@@ -6,7 +6,7 @@ import { Auth0Client } from "@auth0/nextjs-auth0/server";
 // Every address the app is served from. Sign-in uses whichever one the visitor is on,
 // so the login cookie and the Auth0 callback always land on the same domain.
 // Each of these must also be listed in Auth0 → Application → Allowed Callback/Logout URLs.
-const KNOWN_BASE_URLS = ["https://reeltrack.space", "https://reeltrack-omega.vercel.app"];
+const KNOWN_BASE_URLS = ["https://reeltrack.space", "https://reeltrack-omega.vercel.app", "https://reeltrack.onrender.com"];
 const DEV_BASE_URLS = process.env.NODE_ENV === "production" ? [] : ["http://localhost:3000"];
 const ENV_BASE_URLS = (process.env.APP_BASE_URL || "")
   .split(",")

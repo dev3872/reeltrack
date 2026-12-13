@@ -17,7 +17,7 @@ export async function TvEpisodes({ id, seasons, active, current }: { id: string;
       {list.length > 1 && (
         <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
           {list.map((s) => (
-            <Link
+            <Link prefetch={false}
               key={s.season_number}
               href={`/title/tv/${id}?season=${s.season_number}#episodes`}
               scroll={false}
@@ -38,7 +38,7 @@ export async function TvEpisodes({ id, seasons, active, current }: { id: string;
             const still = img(e.still_path, "w185");
             return (
               <li key={e.id}>
-                <Link href={`/title/tv/${id}/episode/${episodeSlug(active, e.episode_number)}`} className="flex items-center gap-3 rounded-2xl bg-panel p-2 pr-3 hover:bg-panel-2">
+                <Link prefetch={false} href={`/title/tv/${id}/episode/${episodeSlug(active, e.episode_number)}`} className="flex items-center gap-3 rounded-2xl bg-panel p-2 pr-3 hover:bg-panel-2">
                   <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-panel-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {still && <img src={still} alt="" loading="lazy" className="h-full w-full object-cover" />}
@@ -91,7 +91,7 @@ export function AnimeEpisodes({ id, latest, current, from }: { id: string; lates
             const active = b === start;
             const done = current !== null && current >= e;
             return (
-              <Link
+              <Link prefetch={false}
                 key={b}
                 href={`/title/anime/${id}?eps=${b}#episodes`}
                 scroll={false}
@@ -111,7 +111,7 @@ export function AnimeEpisodes({ id, latest, current, from }: { id: string; lates
           const seen = current !== null && current >= n;
           const isNext = n === nextUp;
           return (
-            <Link
+            <Link prefetch={false}
               key={n}
               href={`/title/anime/${id}/episode/${n}`}
               aria-label={`Episode ${n}${seen ? ", watched" : isNext ? ", up next" : ""}`}

@@ -96,11 +96,11 @@ export function FeedView({ initial, initialCursor, suggestions }: { initial: Log
             <ul className="mt-4 space-y-3">
               {suggestions.map((s) => (
                 <li key={s.user.id} className="flex items-center gap-3">
-                  <Link href={`/u/${s.user.handle}`}>
+                  <Link prefetch={false} href={`/u/${s.user.handle}`}>
                     <Avatar user={s.user} size={40} />
                   </Link>
                   <div className="min-w-0 flex-1">
-                    <Link href={`/u/${s.user.handle}`} className="block truncate font-semibold hover:underline">
+                    <Link prefetch={false} href={`/u/${s.user.handle}`} className="block truncate font-semibold hover:underline">
                       {s.user.name}
                     </Link>
                     <p className="truncate text-xs text-muted">Recently: {s.last}</p>
@@ -110,7 +110,7 @@ export function FeedView({ initial, initialCursor, suggestions }: { initial: Log
               ))}
             </ul>
           )}
-          <Link href="/log" className="mt-4 inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-semibold text-ink">
+          <Link prefetch={false} href="/log" className="mt-4 inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-semibold text-ink">
             Log a watch
           </Link>
         </div>
