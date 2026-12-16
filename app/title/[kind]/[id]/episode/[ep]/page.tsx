@@ -103,7 +103,8 @@ async function load(kind: string, id: string, ep: string): Promise<Ep | null> {
       episode: n,
       totalEpisodes: a.raw.episodes,
       prev: n > 1 ? `/title/anime/${id}/episode/${n - 1}` : null,
-      next: max === null || n < max ? `/title/anime/${id}/episode/${n + 1}` : null,
+      // No known last episode: no "next" link, so link-following crawlers can't walk episode numbers forever.
+      next: max !== null && n < max ? `/title/anime/${id}/episode/${n + 1}` : null,
     };
   }
   return null;

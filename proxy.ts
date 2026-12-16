@@ -1,7 +1,21 @@
 import { auth0 } from "./lib/auth0";
+import { isCrawler } from "./lib/bots";
+
+// Pages a crawler may still fetch (robots.txt is outside this proxy's matcher).
+const OPEN_TO_CRAWLERS = new Set(["/", "/privacy"]);
 
 // Next.js 16 "proxy" (formerly middleware): mounts the Auth0 routes and keeps sessions rolling.
 export async function proxy(request: Request) {
+  const ua = request.headers.get("user-agent");
+  const { pathname } = new URL(request.url);
+  const crawler = isCrawler(ua);
+  // One short line per page request, so Render's logs show who is calling (temporary, for the bandwidth check).
+  console.log(`[req] ${crawler ? "BLOCK" : "ok"} ${pathname} ${(ua ?? "-").slice(0, 120)}`);
+  // Calendar feeds and API calls come from apps with their own user agents, so they are never blocked here.
+  const feedOrApi = pathname.startsWith("/cal/") || pathname.startsWith("/api/");
+  if (crawler && !feedOrApi && !OPEN_TO_CRAWLERS.has(pathname)) {
+    return new Response("Not for crawlers", { status: 403, headers: { "Cache-Control": "public, max-age=86400" } });
+  }
   return await auth0.middleware(request);
 }
 
