@@ -1,5 +1,6 @@
 import { auth0 } from "./lib/auth0";
 import { isCrawler } from "./lib/bots";
+import { clientIp, retryAfter } from "./lib/rateLimit";
 
 // Pages a crawler may still fetch (robots.txt is outside this proxy's matcher).
 const OPEN_TO_CRAWLERS = new Set(["/", "/privacy"]);
@@ -15,6 +16,19 @@ export async function proxy(request: Request) {
   const feedOrApi = pathname.startsWith("/cal/") || pathname.startsWith("/api/");
   if (crawler && !feedOrApi && !OPEN_TO_CRAWLERS.has(pathname)) {
     return new Response("Not for crawlers", { status: 403, headers: { "Cache-Control": "public, max-age=86400" } });
+  }
+  // Per-visitor limit on page loads, for scrapers that pose as ordinary browsers.
+  // Feeds, API calls and the Auth0 sign-in routes are left out so sign-in and the extension never hit it.
+  if (!feedOrApi && !pathname.startsWith("/auth/")) {
+    const ip = clientIp(request);
+    const wait = retryAfter(ip);
+    if (wait > 0) {
+      console.log(`[req] LIMIT ${ip} ${pathname}`);
+      return new Response("Too many page loads, please wait a minute.", {
+        status: 429,
+        headers: { "Retry-After": String(wait), "Content-Type": "text/plain" },
+      });
+    }
   }
   return await auth0.middleware(request);
 }
